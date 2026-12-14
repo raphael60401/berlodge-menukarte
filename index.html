@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menükarte Berglodge Ristis</title>
+<meta name="claude:search" content="Interaktive Menükarte eines Bergrestaurants mit zwei Karten, Selbstbedienung und Bedient, zweisprachig Deutsch und Englisch mit Preisen in CHF. Jede Rubrik beginnt mit einer alten Ansichtskarte; Farben und Fotos wechseln mit der Jahreszeit. Das Team kann Gerichte, Preise und Verfügbarkeit direkt in der Seite bearbeiten; eine Bildschirmansicht im Querformat zeigt die Selbstbedienungskarte am Buffet. Digitale Speisekarte, Menütafel, Restaurant-Menü-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-season=winter]{--bg:light-dark(#edf2f6,#0c1722);--ink:light-dark(#0f1f2c,#e6eef5);--mute:light-dark(#4a5d6c,#9fb3c3);--acc:light-dark(#1d4e9e,#8db4f0);--acc-ink:#fff;--accbg:light-dark(#1d4e9e,#2c5fae);--line:light-dark(#c9d5df,#22384a);--paper:light-dark(#fff,#f2f5f7);--duo-d:#0e2442;--duo-l:#eaf1f8}
+[data-season=fruehling]{--bg:light-dark(#eff3e8,#111b13);--ink:light-dark(#17251a,#e6efe2);--mute:light-dark(#4f6152,#a3b6a4);--acc:light-dark(#2f6a3b,#93cf9c);--acc-ink:#fff;--accbg:light-dark(#2f6a3b,#357a43);--line:light-dark(#cfdac8,#25382a);--paper:light-dark(#fff,#f3f6f0);--duo-d:#16351f;--duo-l:#f1f6e6}
+[data-season=sommer]{--bg:light-dark(#ffffff,#1a1012);--ink:light-dark(#1c1416,#f6ecea);--mute:light-dark(#62524f,#c3aeaa);--acc:light-dark(#b8102b,#ff8a95);--acc-ink:#fff;--accbg:light-dark(#c8102e,#b8102b);--line:light-dark(#ecdcd8,#3b2629);--paper:light-dark(#fff,#fbf4f2);--duo-d:#2a1414;--duo-l:#fff3ea}
+[data-season=herbst]{--bg:light-dark(#ecebe4,#171a14);--ink:light-dark(#1f2418,#efeadb);--mute:light-dark(#5a5d4c,#b6b29c);--acc:light-dark(#8a5508,#e8b456);--acc-ink:#1f2418;--accbg:light-dark(#e0a536,#c98f24);--line:light-dark(#d4d1c2,#33382c);--paper:light-dark(#fff,#f4f1e8);--duo-d:#262a17;--duo-l:#fbf1d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;transition:background .4s,color .4s}
+::selection{background:var(--accbg);color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc);text-underline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo svg{width:92px;height:auto}
+.season{display:flex;align-items:baseline;gap:8px;color:var(--mute);font-size:14px}
+.season b{font:400 28px/1 Yellowtail,cursive;color:var(--acc);letter-spacing:0}
+
+/* postcard: scalloped photo edge on white card */
+.pc{--s:11px;filter:drop-shadow(0 6px 14px rgb(0 0 0/.14)) drop-shadow(0 1px 2px rgb(0 0 0/.12));margin:0}
+.pc .card{background:var(--paper);padding:calc(var(--s)/2);-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(farthest-side,#000 97%,#0000) 0 0/var(--s) var(--s) round;mask:conic-gradient(#000 0 0) content-box,radial-gradient(farthest-side,#000 97%,#0000) 0 0/var(--s) var(--s) round}
+.pc .inner{background:var(--paper);padding:8px 8px 0}
+.ph{position:relative;overflow:hidden;background:var(--duo-l);aspect-ratio:var(--ar,16/9)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:grayscale(1) contrast(1.12) brightness(1.03);mix-blend-mode:multiply}
+.ph::after{content:"";position:absolute;inset:0;background:var(--duo-d);mix-blend-mode:lighten;pointer-events:none}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 4px 12px;color:#14202a}
+.cap h2,.cap h1{margin:0;font-weight:760;font-variation-settings:"wdth" 70;line-height:1.02;letter-spacing:-.005em;color:var(--capc,#1d4e9e);text-wrap:balance}
+[data-season=winter] .cap{--capc:#1d4e9e}[data-season=fruehling] .cap{--capc:#2f6a3b}[data-season=sommer] .cap{--capc:#b8102b}[data-season=herbst] .cap{--capc:#7a4a05}
+.cap h2{font-size:clamp(26px,6.4vw,36px)}
+.cap .en{font-size:14px;color:#5d6770;font-style:italic;white-space:nowrap}
+
+.hero{margin:10px 0 18px;transform:rotate(-1.2deg)}
+.hero .ph{--ar:4/3}
+.hero .cap{display:block;padding:12px 6px 14px}
+.hero .cap h1{font-size:clamp(30px,8.4vw,48px)}
+.hero .cap p{margin:4px 0 0;font-weight:600;font-variation-settings:"wdth" 80;font-size:clamp(17px,4.4vw,22px);color:var(--capc)}
+.hero .stamp{position:absolute;right:16px;bottom:12px;z-index:2;color:#fff;font:400 clamp(40px,11vw,64px)/1 Yellowtail,cursive;text-shadow:0 2px 12px rgb(0 0 0/.45);transform:rotate(-6deg)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 0 8px}
+.seg button{min-height:46px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-variation-settings:"wdth" 85;font-size:17px;border-radius:999px;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--accbg);border-color:var(--accbg);color:var(--acc-ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;scroll-snap-align:start;min-height:36px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;font-variation-settings:"wdth" 88;white-space:nowrap}
+.chips a.on{background:var(--ink);color:var(--bg)}
+
+/* menu */
+.group{padding-top:34px}
+.group>.pc .ph{--ar:21/9}
+.sec{margin-top:26px}
+.sec h3{margin:0 0 2px;font-size:20px;font-weight:750;font-variation-settings:"wdth" 82;letter-spacing:-.005em;color:var(--acc)}
+.sec h3 i{font-weight:400;font-size:15px;color:var(--mute);font-variation-settings:"wdth" 100;margin-left:6px}
+.note{color:var(--mute);font-size:14px;margin:2px 0 0}
+.items{list-style:none;margin:8px 0 0;padding:0}
+.it{padding:13px 0;border-bottom:1px solid var(--line);position:relative}
+.it:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:12px}
+.nm{flex:1;font-weight:680;font-size:17.5px;line-height:1.3;font-variation-settings:"wdth" 92;text-wrap:pretty}
+.nm sup{font-size:.6em;color:var(--mute);margin-left:1px}
+.pr{font-variant-numeric:tabular-nums;font-weight:700;font-size:17.5px;white-space:nowrap}
+.pr small,.px small{font-weight:500;color:var(--mute);font-size:13px;margin-right:5px}
+.pr .cur{font-weight:500;color:var(--mute);font-size:13px;margin-right:3px}
+.d{margin:3px 0 0;font-size:15px;color:var(--ink);opacity:.88;max-width:62ch}
+.e{margin:2px 0 0;font-size:14px;color:var(--mute);font-style:italic;max-width:62ch}
+.px{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;margin-top:4px;font-variant-numeric:tabular-nums;font-weight:650;font-size:15px}
+.vx{display:flex;gap:12px;align-items:baseline;margin-top:5px;font-size:14.5px}
+.vx span:first-child{flex:1;color:var(--mute)}
+.vx b{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:650;padding:2px 9px 2px 7px;border-radius:999px;border:1px solid currentColor}
+.tag.veg{color:light-dark(#2f6a3b,#93cf9c)}
+.tag.veg svg{width:13px;height:13px}
+.tag.out{color:var(--ink);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it.is-out .nm,.it.is-out .d,.it.is-out .e,.it.is-out .px,.it.is-out .vx{opacity:.45}
+.it.is-out .pr{text-decoration:line-through;opacity:.45}
+.it.is-hid{opacity:.5}
+.it.is-hid .nm::after{content:" · ausgeblendet";font-weight:500;color:var(--mute);font-size:13px}
+.foot{margin:34px 0 0;padding:22px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.foot h4{margin:16px 0 4px;color:var(--ink);font-size:15px}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0}
+.foot dt{color:var(--ink);font-weight:600}.foot dd{margin:0}
+.foot p{margin:6px 0}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
+.foot .links button{background:none;border:0;padding:8px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+
+/* edit mode */
+.ebar{display:none;position:sticky;top:0;z-index:30;background:var(--ink);color:var(--bg);padding:10px 0}
+body.edit .ebar{display:block}
+body.edit .nav{top:var(--ebh,108px)}
+.ebar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ebar strong{font-size:15px;font-weight:700;margin-right:auto}#done{min-height:38px}
+@media(max-width:600px){.sw{order:3;width:100%;justify-content:space-between}.sw button span{width:100%;min-width:40px;height:22px}}
+.sw{display:flex;gap:6px}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid transparent;background:none;color:inherit;padding:3px;border-radius:10px;font-size:12px;font-weight:600}
+.sw button span{width:44px;height:30px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgb(255 255 255/.25)}
+.sw button[aria-pressed=true]{border-color:currentColor}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-weight:700;font-variation-settings:"wdth" 88}
+.btn.pri{background:var(--accbg);border-color:var(--accbg);color:var(--acc-ink)}
+.ebar .btn{border-color:var(--bg);color:var(--bg)}
+.ebar .btn.pri{background:var(--bg);color:var(--ink)}
+.etools{display:none;gap:6px;margin-top:8px}
+body.edit .etools{display:flex;flex-wrap:wrap}
+.mini{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:#1b2730;font-size:14px;font-weight:650}
+.mini[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{margin-top:10px;width:100%;min-height:46px;border:1.5px dashed var(--acc);border-radius:12px;background:transparent;color:var(--acc);font-weight:700;display:none}
+body.edit .add{display:block}
+body.edit .sec h3{cursor:pointer}
+body.edit .sec h3::after{content:"  ✎";font-weight:400;color:var(--mute)}
+.status{font-size:13px;opacity:.85}
+
+dialog{border:0;padding:0;border-radius:18px;max-width:560px;width:calc(100% - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(10 15 20/.5)}
+@media(max-width:600px){dialog{margin:auto auto 0;border-radius:18px 18px 0 0;width:100%;max-width:none;max-height:92vh}}
+.dlg{padding:20px 18px 18px;display:grid;gap:12px}
+.dlg h2{margin:0;font-size:22px;font-variation-settings:"wdth" 80}
+.dlg label{display:grid;gap:4px;font-size:14px;font-weight:650}
+.dlg input[type=text],.dlg input:not([type]),.dlg textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:#17222b;font-weight:400}
+.dlg textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.prs{display:grid;gap:6px}
+.prs .p{display:grid;grid-template-columns:1fr 110px auto 44px;gap:6px;align-items:center}
+.prs .p input{padding:9px 10px}
+.prs .p label{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:600;min-height:40px}
+.checks input{width:20px;height:20px;accent-color:var(--accbg)}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.dfoot .del{margin-right:auto;color:light-dark(#a3122a,#ff8a95)}
+.dfoot .del.arm{background:light-dark(#a3122a,#ff8a95);color:#fff;border-color:transparent}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:60;background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:999px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 10px 30px rgb(0 0 0/.3);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{border:0;background:var(--bg);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font-weight:700}
+
+/* stationary screen */
+body.screen .top,body.screen .hero,body.screen .nav,body.screen #menu,body.screen .foot,body.screen .ebar{display:none}
+#board{display:none}
+body.screen{overflow:hidden;height:100vh}
+body.screen #board{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);height:100vh;gap:0}
+.bleft{position:relative;padding:3.2vh 2.4vw;display:flex;flex-direction:column;gap:2.2vh;background:var(--ink);color:var(--bg);overflow:hidden}
+.bleft .logo{color:var(--bg)}
+.bleft .logo svg{width:clamp(80px,8vw,150px)}
+.bleft .pc{flex:1;min-height:0;transform:rotate(-1.4deg);display:flex}
+.bleft .pc .card{flex:1;display:flex;flex-direction:column;min-height:0}
+.bleft .pc .inner{flex:1;display:flex;flex-direction:column;min-height:0}
+.bleft .ph{flex:1;aspect-ratio:auto;min-height:0}
+.bleft .ph img{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease,transform 14s linear;transform:scale(1.06)}
+.bleft .ph img.on{opacity:1;transform:scale(1)}
+.bleft .cap{display:block}.bleft .cap h1{font-size:clamp(24px,2.6vw,52px)}
+.bleft .cap p{margin:.3em 0 0;font-weight:600;font-variation-settings:"wdth" 80;font-size:clamp(14px,1.3vw,26px);color:var(--capc)}
+.bleft .sn{font:400 clamp(40px,4.6vw,96px)/1 Yellowtail,cursive;color:var(--accbg);filter:brightness(1.5)}
+.bright{padding:3.4vh 2.6vw 2.4vh;display:flex;flex-direction:column;min-height:0}
+.bright>h2{margin:0;font-size:2.4em;line-height:1;font-weight:780;font-variation-settings:"wdth" 70;color:var(--acc)}
+.bright>h2 i{font-weight:400;font-style:italic;font-variation-settings:"wdth" 100;color:var(--mute);font-size:.42em;margin-left:.5em}
+.bcols{flex:1;min-height:0;columns:2;column-gap:3vw;column-fill:auto;margin-top:1.2em;font-size:var(--bf,20px)}
+.bg{break-inside:avoid;margin:0 0 1.1em}
+.bg h3{margin:0 0 .2em;font-size:1.3em;font-weight:760;font-variation-settings:"wdth" 75;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:.1em}
+.bg .bn{color:var(--mute);font-size:.72em;margin:0 0 .3em}
+.bi{break-inside:avoid;padding:.34em 0;border-bottom:1px solid var(--line)}
+.bi:last-child{border-bottom:0}
+.bi .row{gap:.6em}
+.bi .nm{font-size:1em}
+.bi .pr{font-size:1em}
+.bi .e{font-size:.72em;margin:0}
+.bi .vx{font-size:.78em;margin-top:.15em}
+.bi.is-out .nm,.bi.is-out .e{opacity:.4}.bi.is-out .pr{opacity:.4;text-decoration:line-through}
+.bi .tag{font-size:.62em}
+.bfoot{display:flex;justify-content:space-between;gap:1em;color:var(--mute);font-size:clamp(12px,.9vw,18px);padding-top:.8em;border-top:1px solid var(--line)}
+@media(orientation:portrait){body.screen #board{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.bleft{flex-direction:row;align-items:center;padding:2vh 3vw}.bleft .pc{height:22vh;flex:1}.bcols{columns:1}}
+
+@media(min-width:900px){
+  .wrap{max-width:1120px}
+  .hero .ph{--ar:5/2}
+  .hero{transform:rotate(-.6deg)}
+  .group>.pc .ph{--ar:3/1}
+  .secs{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hero,.bleft .pc{transform:none}}
+</style>
+</head>
+<body data-season="winter">
+<div class="ebar" id="ebar"><div class="wrap">
+  <strong>Bearbeiten <span class="status" id="status"></span></strong>
+  <div class="sw" id="sw" role="group" aria-label="Saison"></div>
+  <button class="btn pri" id="done">Fertig</button>
+</div></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#" aria-label="Berglodge Restaurant Ristis"><span id="logo1"></span></a>
+    <div class="season"><span>Saison</span><b id="sname">Winter</b></div>
+  </header>
+  <figure class="pc hero" id="hero"></figure>
+</div>
+
+<nav class="nav" aria-label="Karte">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Karte wählen">
+      <button id="b-sb" aria-pressed="true">Selbstbedienung</button>
+      <button id="b-bd" aria-pressed="false">Bedient</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<main class="wrap" id="menu"></main>
+<footer class="wrap foot" id="foot"></footer>
+
+<div id="board"></div>
+
+<dialog id="dlg"><form class="dlg" id="form" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo" hidden>Rückgängig</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="leaf" viewBox="0 0 16 16"><path d="M13.5 2.5C7 2.5 3 5.5 3 10c0 1.2.4 2.3 1 3.1M13.5 2.5c0 6.5-3 10-7.5 10-1 0-1.9-.2-2.7-.6M13.5 2.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<script>
+{
+/* ---------- assets ---------- */
+const LOGO=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Berglodge Restaurant Ristis" viewBox="0 0 240.949 189.921"> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 154.796875 42.816406 C 155.128906 40.660156 153.605469 41.058594 152.691406 43.167969 C 151.777344 45.277344 152.480469 51.535156 152.691406 52.871094 C 152.902344 54.207031 148.582031 51.683594 146.433594 49.214844 C 144.246094 46.703125 145.238281 42.042969 143.902344 41.761719 C 143.28125 41.628906 142.53125 44.808594 142.917969 48.441406 C 143.382812 52.804688 151.246094 56.636719 152.792969 57.832031 C 154.339844 59.027344 153.671875 64.257812 151.28125 69.039062 C 148.894531 73.816406 143.40625 76.910156 142.703125 77.332031 C 142 77.753906 141.546875 76.820312 142.195312 74.71875 C 142.839844 72.609375 144.605469 67.703125 143.269531 67.421875 C 141.933594 67.140625 139.683594 72.273438 138.066406 76.839844 C 136.449219 81.410156 130.632812 83.109375 129.929688 83.175781 C 129.226562 83.246094 129.144531 81.449219 129.25 79.542969 C 129.453125 75.769531 129.316406 74.855469 129.488281 72.679688 C 129.675781 70.234375 128.5 70.4375 127.636719 72.46875 C 126.886719 74.234375 126.121094 77.359375 125.695312 81.761719 C 124.996094 89.046875 121.246094 92.347656 119.894531 92.324219 C 118.546875 92.347656 114.753906 89.046875 114.054688 81.761719 C 113.628906 77.359375 112.863281 74.234375 112.113281 72.46875 C 111.25 70.4375 110.070312 70.234375 110.261719 72.679688 C 110.433594 74.855469 110.296875 75.769531 110.5 79.542969 C 110.605469 81.449219 110.523438 83.246094 109.820312 83.175781 C 109.117188 83.109375 103.296875 81.410156 101.679688 76.839844 C 100.066406 72.273438 97.816406 67.140625 96.480469 67.421875 C 95.144531 67.703125 96.910156 72.609375 97.554688 74.71875 C 98.199219 76.820312 97.75 77.753906 97.046875 77.332031 C 96.34375 76.910156 90.855469 73.816406 88.46875 69.039062 C 86.074219 64.257812 85.410156 59.027344 86.957031 57.832031 C 88.503906 56.636719 96.367188 52.804688 96.832031 48.441406 C 97.21875 44.808594 96.46875 41.628906 95.847656 41.761719 C 94.511719 42.042969 95.503906 46.703125 93.316406 49.214844 C 91.167969 51.683594 86.847656 54.207031 87.058594 52.871094 C 87.269531 51.535156 87.972656 45.277344 87.058594 43.167969 C 86.144531 41.058594 84.621094 40.660156 84.953125 42.816406 C 85.359375 45.464844 83.792969 55.121094 82.210938 53.292969 C 80.023438 50.765625 79.890625 47.640625 78.414062 47.386719 C 77.570312 47.242188 77.617188 51.847656 79.539062 54.695312 C 81.71875 57.929688 83.386719 64.882812 82.371094 65.070312 C 81.078125 65.308594 77.953125 59.292969 75.601562 59.40625 C 73.878906 59.492188 82.5 71.746094 91.847656 78.351562 C 101.199219 84.960938 109.132812 84.925781 112.507812 90.691406 C 113.003906 91.535156 112.457031 92.242188 111.921875 91.722656 C 108.054688 87.96875 102.828125 87.035156 100.515625 86.695312 C 99.96875 86.617188 99.480469 87.042969 99.492188 87.527344 C 99.542969 89.875 101.195312 95.789062 109.273438 99.96875 C 110.816406 100.769531 108.78125 103.371094 110.890625 105.242188 C 112.15625 106.363281 112.859375 109.949219 112.859375 111.285156 C 112.859375 118.398438 115.085938 122.183594 119.890625 122.183594 C 124.695312 122.183594 126.890625 118.398438 126.890625 111.285156 C 126.890625 109.949219 127.589844 106.363281 128.859375 105.242188 C 130.96875 103.371094 128.933594 100.769531 130.476562 99.96875 C 138.554688 95.789062 140.207031 89.875 140.257812 87.527344 C 140.269531 87.042969 139.785156 86.617188 139.234375 86.695312 C 136.921875 87.035156 131.691406 87.96875 127.828125 91.722656 C 127.289062 92.242188 126.746094 91.535156 127.242188 90.691406 C 130.617188 84.925781 138.550781 84.960938 147.902344 78.351562 C 157.25 71.746094 165.871094 59.492188 164.148438 59.40625 C 161.796875 59.292969 158.671875 65.308594 157.378906 65.070312 C 156.363281 64.882812 158.03125 57.929688 160.210938 54.695312 C 162.132812 51.847656 162.179688 47.242188 161.335938 47.386719 C 159.859375 47.640625 159.722656 50.765625 157.539062 53.292969 C 155.957031 55.121094 154.390625 45.464844 154.796875 42.816406 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 119.851562 129.070312 C 89.976562 129.070312 65.671875 104.765625 65.671875 74.890625 C 65.671875 45.011719 89.976562 20.707031 119.851562 20.707031 C 149.730469 20.707031 174.035156 45.011719 174.035156 74.890625 C 174.035156 104.765625 149.730469 129.070312 119.851562 129.070312 M 119.851562 17.207031 C 104.445312 17.207031 89.960938 23.207031 79.066406 34.101562 C 68.171875 44.996094 62.171875 59.480469 62.171875 74.890625 C 62.171875 90.296875 68.171875 104.78125 79.066406 115.675781 C 89.960938 126.570312 104.445312 132.570312 119.851562 132.570312 C 135.257812 132.570312 149.746094 126.570312 160.640625 115.675781 C 171.535156 104.78125 177.53125 90.296875 177.53125 74.890625 C 177.53125 59.480469 171.535156 44.996094 160.640625 34.101562 C 149.746094 23.207031 135.257812 17.207031 119.851562 17.207031 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 26.957031 155.070312 L 25.277344 155.070312 L 25.277344 149.433594 L 26.742188 149.433594 C 28.730469 149.433594 30.914062 149.886719 30.914062 152.308594 C 30.914062 154.566406 28.804688 155.070312 26.957031 155.070312 M 25.277344 142.667969 L 27.363281 142.667969 C 28.949219 142.667969 30.53125 143.242188 30.53125 145.066406 C 30.53125 147.152344 28.804688 147.753906 27.003906 147.753906 L 25.277344 147.753906 Z M 30.050781 148.519531 C 31.972656 148.0625 33.144531 146.839844 33.144531 144.824219 C 33.144531 141.777344 30.554688 140.867188 27.941406 140.867188 L 22.734375 140.867188 L 22.734375 156.871094 L 27.316406 156.871094 C 30.433594 156.871094 33.578125 156.078125 33.578125 152.335938 C 33.578125 150.199219 32.066406 148.878906 30.050781 148.519531 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 54.691406 154.925781 L 47.828125 154.925781 L 47.828125 149.648438 L 54.136719 149.648438 L 54.136719 147.730469 L 47.828125 147.730469 L 47.828125 142.808594 L 54.449219 142.808594 L 54.449219 140.867188 L 45.261719 140.867188 L 45.261719 156.867188 L 54.691406 156.867188 Z M 54.691406 154.925781 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 70.425781 147.898438 L 68.792969 147.898438 L 68.792969 142.761719 L 70.523438 142.761719 C 72.441406 142.761719 74.074219 143.121094 74.074219 145.183594 C 74.074219 147.226562 72.179688 147.898438 70.425781 147.898438 M 75.417969 151.039062 C 74.9375 149.863281 74.195312 149.023438 73.066406 148.855469 C 75.082031 148.542969 76.738281 147.105469 76.738281 144.992188 C 76.738281 141.609375 73.785156 140.867188 70.980469 140.867188 L 66.226562 140.867188 L 66.226562 156.871094 L 68.792969 156.871094 L 68.792969 149.816406 L 70.089844 149.816406 C 71.746094 149.816406 72.320312 150.273438 72.96875 151.902344 L 74.9375 156.871094 L 77.792969 156.871094 Z M 75.417969 151.039062 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 95.832031 149.816406 L 99.214844 149.816406 L 99.214844 154.78125 C 98.328125 155.046875 97.632812 155.117188 96.648438 155.117188 C 92.785156 155.117188 90.699219 152.457031 90.699219 148.878906 C 90.699219 145.160156 93.195312 142.617188 96.984375 142.617188 C 98.398438 142.617188 99.910156 142.859375 101.160156 143.503906 L 101.304688 141.347656 C 99.933594 140.796875 98.28125 140.628906 96.816406 140.628906 C 91.753906 140.628906 87.964844 143.960938 87.964844 148.878906 C 87.964844 154.015625 91.464844 157.132812 96.554688 157.132812 C 98.398438 157.132812 99.886719 156.820312 101.613281 156.148438 L 101.613281 147.96875 L 95.832031 147.96875 Z M 95.832031 149.816406 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 116.296875 140.867188 L 113.679688 140.867188 L 113.679688 156.871094 L 122.941406 156.871094 L 122.941406 154.710938 L 116.296875 154.710938 Z M 116.296875 140.867188 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 139.660156 155.164062 C 137.957031 155.164062 136.78125 154.300781 136.015625 153.125 C 135.246094 151.902344 134.910156 150.34375 134.910156 148.878906 C 134.910156 145.953125 136.230469 142.59375 139.660156 142.59375 C 143.164062 142.59375 144.410156 145.90625 144.410156 148.878906 C 144.410156 151.855469 143.164062 155.164062 139.660156 155.164062 M 139.660156 140.628906 C 134.769531 140.628906 132.175781 144.296875 132.175781 148.878906 C 132.175781 152.457031 133.59375 155.261719 136.375 156.507812 C 137.308594 156.917969 138.414062 157.132812 139.660156 157.132812 C 144.578125 157.132812 147.148438 153.535156 147.148438 148.878906 C 147.148438 144.152344 144.652344 140.628906 139.660156 140.628906 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 162.667969 154.925781 L 161.347656 154.925781 L 161.347656 142.808594 L 163.386719 142.808594 C 167.152344 142.808594 169.097656 144.96875 169.097656 148.640625 C 169.097656 152.886719 166.796875 154.925781 162.667969 154.925781 M 163.652344 140.867188 L 158.734375 140.867188 L 158.734375 156.867188 L 162.933594 156.867188 C 168.210938 156.867188 171.832031 154.207031 171.832031 148.640625 C 171.832031 143.386719 168.808594 140.867188 163.652344 140.867188 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 190.472656 149.816406 L 193.855469 149.816406 L 193.855469 154.78125 C 192.96875 155.046875 192.273438 155.117188 191.289062 155.117188 C 187.425781 155.117188 185.339844 152.457031 185.339844 148.878906 C 185.339844 145.160156 187.832031 142.617188 191.625 142.617188 C 193.039062 142.617188 194.550781 142.859375 195.796875 143.503906 L 195.941406 141.347656 C 194.574219 140.796875 192.917969 140.628906 191.457031 140.628906 C 186.394531 140.628906 182.601562 143.960938 182.601562 148.878906 C 182.601562 154.015625 186.105469 157.132812 191.191406 157.132812 C 193.039062 157.132812 194.527344 156.820312 196.253906 156.148438 L 196.253906 147.96875 L 190.472656 147.96875 Z M 190.472656 149.816406 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 210.886719 154.925781 L 210.886719 149.648438 L 217.199219 149.648438 L 217.199219 147.730469 L 210.886719 147.730469 L 210.886719 142.808594 L 217.507812 142.808594 L 217.507812 140.867188 L 208.320312 140.867188 L 208.320312 156.867188 L 217.75 156.867188 L 217.75 154.925781 Z M 210.886719 154.925781 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 52.8125 168.015625 L 51.894531 168.015625 L 51.894531 165.125 L 52.867188 165.125 C 53.945312 165.125 54.863281 165.328125 54.863281 166.488281 C 54.863281 167.636719 53.796875 168.015625 52.8125 168.015625 M 54.296875 168.554688 C 55.429688 168.378906 56.363281 167.570312 56.363281 166.378906 C 56.363281 164.476562 54.703125 164.058594 53.121094 164.058594 L 50.449219 164.058594 L 50.449219 173.0625 L 51.894531 173.0625 L 51.894531 169.09375 L 52.625 169.09375 C 53.554688 169.09375 53.878906 169.351562 54.242188 170.269531 L 55.347656 173.0625 L 56.957031 173.0625 L 55.621094 169.785156 C 55.347656 169.121094 54.929688 168.648438 54.296875 168.554688 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 61.109375 169 L 64.660156 169 L 64.660156 167.917969 L 61.109375 167.917969 L 61.109375 165.152344 L 64.835938 165.152344 L 64.835938 164.058594 L 59.664062 164.058594 L 59.664062 173.0625 L 64.96875 173.0625 L 64.96875 171.96875 L 61.109375 171.96875 Z M 61.109375 169 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 71.21875 168.082031 L 70.476562 167.746094 C 69.8125 167.421875 69.21875 167.097656 69.21875 166.351562 C 69.21875 165.355469 70.085938 165.03125 70.839844 165.03125 C 71.445312 165.03125 72.136719 165.140625 72.714844 165.394531 L 72.796875 164.207031 C 72.175781 164.019531 71.5 163.925781 70.757812 163.925781 C 69.355469 163.925781 67.804688 164.652344 67.804688 166.433594 C 67.804688 167.648438 68.53125 168.230469 69.410156 168.664062 L 70.109375 169 C 70.949219 169.390625 71.664062 169.769531 71.664062 170.621094 C 71.664062 171.699219 70.800781 172.105469 69.933594 172.105469 C 69.125 172.105469 68.464844 171.957031 67.761719 171.59375 L 67.695312 172.847656 C 68.464844 173.101562 69.300781 173.210938 70.003906 173.210938 C 71.730469 173.210938 73.121094 172.375 73.121094 170.539062 C 73.121094 169.136719 72.285156 168.582031 71.21875 168.082031 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 75.15625 165.273438 L 77.894531 165.273438 L 77.894531 173.0625 L 79.367188 173.0625 L 79.367188 165.273438 L 82.121094 165.273438 L 82.121094 164.058594 L 75.15625 164.058594 Z M 75.15625 165.273438 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 85.65625 169.621094 L 87.386719 165.097656 L 89.101562 169.621094 Z M 86.480469 164.058594 L 82.972656 173.0625 L 84.402344 173.0625 L 85.292969 170.699219 L 89.464844 170.699219 L 90.328125 173.0625 L 91.867188 173.0625 L 88.328125 164.058594 Z M 86.480469 164.058594 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 99.679688 169.796875 C 99.679688 171.117188 98.992188 172.066406 97.585938 172.066406 C 96.183594 172.066406 95.507812 171.105469 95.507812 169.796875 L 95.507812 164.058594 L 94.035156 164.058594 L 94.035156 169.824219 C 94.035156 172.007812 95.464844 173.210938 97.574219 173.210938 C 99.679688 173.210938 101.148438 171.957031 101.148438 169.78125 L 101.148438 164.058594 L 99.679688 164.058594 Z M 99.679688 169.796875 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 106.894531 168.015625 L 105.980469 168.015625 L 105.980469 165.125 L 106.949219 165.125 C 108.03125 165.125 108.949219 165.328125 108.949219 166.488281 C 108.949219 167.636719 107.882812 168.015625 106.894531 168.015625 M 108.378906 168.554688 C 109.515625 168.378906 110.445312 167.570312 110.445312 166.378906 C 110.445312 164.476562 108.785156 164.058594 107.207031 164.058594 L 104.535156 164.058594 L 104.535156 173.0625 L 105.980469 173.0625 L 105.980469 169.09375 L 106.707031 169.09375 C 107.640625 169.09375 107.960938 169.351562 108.328125 170.269531 L 109.433594 173.0625 L 111.039062 173.0625 L 109.703125 169.785156 C 109.433594 169.121094 109.015625 168.648438 108.378906 168.554688 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 115.382812 169.621094 L 117.113281 165.097656 L 118.828125 169.621094 Z M 116.207031 164.058594 L 112.699219 173.0625 L 114.128906 173.0625 L 115.019531 170.699219 L 119.191406 170.699219 L 120.054688 173.0625 L 121.59375 173.0625 L 118.058594 164.058594 Z M 116.207031 164.058594 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 130.039062 171.726562 L 126.136719 164.058594 L 124.03125 164.058594 L 124.03125 173.0625 L 125.355469 173.0625 L 125.355469 165.394531 L 129.257812 173.0625 L 131.375 173.0625 L 131.375 164.058594 L 130.039062 164.058594 Z M 130.039062 171.726562 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 133.925781 165.273438 L 136.664062 165.273438 L 136.664062 173.0625 L 138.136719 173.0625 L 138.136719 165.273438 L 140.890625 165.273438 L 140.890625 164.058594 L 133.925781 164.058594 Z M 133.925781 165.273438 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 150.941406 168.015625 L 150.023438 168.015625 L 150.023438 165.125 L 150.996094 165.125 C 152.074219 165.125 152.992188 165.328125 152.992188 166.488281 C 152.992188 167.636719 151.925781 168.015625 150.941406 168.015625 M 152.425781 168.554688 C 153.558594 168.378906 154.492188 167.570312 154.492188 166.378906 C 154.492188 164.476562 152.832031 164.058594 151.25 164.058594 L 148.578125 164.058594 L 148.578125 173.0625 L 150.023438 173.0625 L 150.023438 169.09375 L 150.753906 169.09375 C 151.683594 169.09375 152.007812 169.351562 152.371094 170.269531 L 153.476562 173.0625 L 155.085938 173.0625 L 153.75 169.785156 C 153.476562 169.121094 153.058594 168.648438 152.425781 168.554688 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 157.796875 173.0625 L 159.265625 173.0625 L 159.265625 164.058594 L 157.796875 164.058594 Z M 157.796875 173.0625 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 165.988281 168.082031 L 165.246094 167.746094 C 164.582031 167.421875 163.988281 167.097656 163.988281 166.351562 C 163.988281 165.355469 164.851562 165.03125 165.609375 165.03125 C 166.214844 165.03125 166.90625 165.140625 167.484375 165.394531 L 167.566406 164.207031 C 166.945312 164.019531 166.269531 163.925781 165.527344 163.925781 C 164.125 163.925781 162.574219 164.652344 162.574219 166.433594 C 162.574219 167.648438 163.300781 168.230469 164.175781 168.664062 L 164.878906 169 C 165.71875 169.390625 166.433594 169.769531 166.433594 170.621094 C 166.433594 171.699219 165.570312 172.105469 164.703125 172.105469 C 163.894531 172.105469 163.234375 171.957031 162.53125 171.59375 L 162.464844 172.847656 C 163.234375 173.101562 164.070312 173.210938 164.773438 173.210938 C 166.5 173.210938 167.890625 172.375 167.890625 170.539062 C 167.890625 169.136719 167.054688 168.582031 165.988281 168.082031 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 169.925781 165.273438 L 172.664062 165.273438 L 172.664062 173.0625 L 174.136719 173.0625 L 174.136719 165.273438 L 176.890625 165.273438 L 176.890625 164.058594 L 169.925781 164.058594 Z M 169.925781 165.273438 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 179.4375 173.0625 L 180.910156 173.0625 L 180.910156 164.058594 L 179.4375 164.058594 Z M 179.4375 173.0625 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 187.632812 168.082031 L 186.890625 167.746094 C 186.226562 167.421875 185.632812 167.097656 185.632812 166.351562 C 185.632812 165.355469 186.496094 165.03125 187.253906 165.03125 C 187.859375 165.03125 188.550781 165.140625 189.128906 165.394531 L 189.210938 164.207031 C 188.589844 164.019531 187.914062 163.925781 187.171875 163.925781 C 185.769531 163.925781 184.214844 164.652344 184.214844 166.433594 C 184.214844 167.648438 184.945312 168.230469 185.820312 168.664062 L 186.523438 169 C 187.363281 169.390625 188.078125 169.769531 188.078125 170.621094 C 188.078125 171.699219 187.210938 172.105469 186.351562 172.105469 C 185.539062 172.105469 184.878906 171.957031 184.175781 171.59375 L 184.109375 172.847656 C 184.878906 173.101562 185.714844 173.210938 186.417969 173.210938 C 188.144531 173.210938 189.535156 172.375 189.535156 170.539062 C 189.535156 169.136719 188.699219 168.582031 187.632812 168.082031 "/> </svg> `;
+const SEASONS={
+  winter:{de:'Winter',hero:['p3.jpg','50% 40%'],photos:[['p1.jpg','50% 70%'],['bilrist2.jpg','50% 45%'],['p4.jpg','50% 30%'],['p3.jpg','50% 55%'],['p1.jpg','50% 30%']],sw:'#1d4e9e'},
+  fruehling:{de:'Frühling',hero:['p5a.jpg','50% 45%'],photos:[['p3.jpg','50% 55%'],['p5a.jpg','50% 60%'],['p6.jpg','50% 60%'],['p5c.jpg','50% 60%'],['bilrist2.jpg','50% 50%']],sw:'#2f6a3b'},
+  sommer:{de:'Sommer',hero:['p2.jpg','50% 45%'],photos:[['p5b.jpg','50% 60%'],['p6.jpg','40% 70%'],['p5a.jpg','50% 75%'],['p5c.jpg','50% 65%'],['p2.jpg','50% 70%']],sw:'#c8102e'},
+  herbst:{de:'Herbst',hero:['p6.jpg','50% 55%'],photos:[['p5a.jpg','50% 40%'],['p2.jpg','50% 60%'],['p5c.jpg','50% 60%'],['p6.jpg','50% 75%'],['p5b.jpg','50% 40%']],sw:'#e0a536'}
+};
+const SKEYS=Object.keys(SEASONS);
+
+/* ---------- default menu (from Speisekarte Winter 2026) ---------- */
+const P=(...a)=>a.map(x=>Array.isArray(x)?{l:x[0],v:x[1],x:x[2]?1:0}:{l:'',v:x});
+const it=(n,d,e,p,o={})=>({n,d,e,p:typeof p==='number'?P(p):p,...o});
+const DEF={
+sb:{de:'Selbstbedienung',en:'Self-service',note:'Änderungen vorbehalten in der Hochsaison · Subject to change during peak season',groups:[
+ {id:'burger',de:'Burger',en:'Burger',secs:[{id:'burger',de:'',en:'',note:'mit Pommes Frites plus CHF 4.00 · with French fries plus CHF 4.00',items:[
+  it('Alpenburger','Saftiger hausgemachter Rindsburger mit Essiggurken, Tomaten, marinierten Zwiebeln, Speckstreifen und Cocktailsauce','Juicy homemade beef burger with pickles, tomato, marinated onions, bacon strips and cocktail sauce',22),
+  it('Jackfruit pulled Burger','mit Avocado, Tomaten, Blattsalat, marinierten Zwiebeln und Cocktailsauce','Pulled jackfruit burger with avocado, tomato, green salad, marinated onions and cocktail sauce',22,{veg:1})]}]},
+ {id:'kueche',de:'Aus der Küche',en:'From the kitchen',secs:[{id:'kueche',de:'',en:'',items:[
+  it('Älplermagronen','mit Apfelmus und Röstzwiebeln','Traditional Swiss pasta with apple sauce and roasted onions',22),
+  it('Ristis Rösti','mit Schinken, Spiegelei, Raclettekäse überbacken','Rösti with ham, fried egg and raclette cheese',24),
+  it('Rotes Thai Gemüsecurry','','Red Thai vegetable curry',P(25,['mit Pouletstreifen · with chicken strips',30]))]}]},
+ {id:'pommes',de:'Pommes',en:'Fries',secs:[{id:'pommes',de:'',en:'',items:[
+  it('Kinderpommes','',"Kids' fries",9),it('Grosse Pommes','','Large fries',12),it('Trüffelpommes','','Truffle fries',14)]}]},
+ {id:'kinder',de:'Globis Kinderkarte',en:"Globi's kids' menu",secs:[{id:'kinder',de:'',en:'',note:'bis 12 Jahre · up to 12 years',items:[
+  it('Älplermagronen','','Swiss alpine macaroni',12),it('Fischstäbli mit Pommes','','Fish stick with French fries',12),
+  it('Schnipo','','Breaded pork schnitzel with French fries',12.5),it('Teigwaren Napoli','','Pasta with tomato sauce',9),
+  it('Wienerli mit Pommes','','Frankfurters with French fries',12),it('Chicken Nuggets mit Pommes','','Chicken nuggets with French fries',12)]}]}
+]},
+bd:{de:'Bedient',en:'Table service',note:'Änderungen vorbehalten!',groups:[
+ {id:'vor',de:'Salate & Suppen',en:'Salads & soups',secs:[
+  {id:'salate',de:'Salate',en:'Salads',items:[
+   it('Nüsslisalat mit Ei','',"lamb's lettuce with chopped egg",11),
+   it('Salatteller mit Ei','','mixed salad with egg',22.5),
+   it('Nüsslisalat «Ristis»','mit gehacktem Ei, Gerschnialp Sbrinz, gerösteten Brotwürfel und lauwarmen Speckstreifen',"lamb's lettuce with chopped egg, croutons, roasted bacon and Gerschnialp cheese",24),
+   it('Wintersalat','mit marinierten Kürbiswürfel, Preiselbeeren, Kürbiskernen und Engelberger Trockenfleisch','winter salad with marinated pumpkin cubes, cranberries, pumpkin seeds, and dried meat',26)]},
+  {id:'suppen',de:'Hausgemachte Suppen',en:'Homemade soups',items:[
+   it('Tagessuppe','','soup of the day',12),it('Rindsbouillon nature','','beef bouillon',11),
+   it('Rindsbouillon mit Flädli oder Ei','','beef bouillon with strips of flat cake or egg',12),
+   it('Gerstensuppe mit Engelberger Trockenfleisch','','barley soup with dried meat from Engelberg',16.5),
+   it('Gulaschsuppe','','goulash soup',19.5)]}]},
+ {id:'haupt',de:'Hauptgerichte',en:'Main courses',secs:[
+  {id:'leicht',de:'Leicht und bekömmlich',en:'Light dishes',items:[
+   it('Schweizer Rindstatar mit Remy Martin mild oder feurig','Toast und Butter (15–20 Minuten Wartezeit)','beef tatar with gherkins, onions, caper, toast and butter',P(24,['als Hauptgang · as main course',39])),
+   it('Fitnessteller mit Schweizer Egliknusperli','und Tartarsauce','mixed salad with Swiss deep-fried perch with tartar sauce',32)]},
+  {id:'veg',de:'Vegetarisch',en:'Vegetarian',items:[
+   it('Älplermagronen mit Röstzwiebeln und Apfelmus','','traditional Swiss pasta dish with potatoes, creamy cheese sauce, apple sauce and crispy onions',26,{veg:1}),
+   it('Rotes Thai-Gemüsecurry','mit Chinakohl, Pak Choi, Rüebli, Zucchetti, Sojasprossen, Thai Aubergine, Peperoni, Cashewnüssen und Jasminreis','red vegetable Thai curry with Chinese cabbage, pak choi, zucchini, carrots, sprouts, thai eggplant, bell pepper, cashew nuts and jasmin rice',P(28,['mit CH-Pouletbrust · with Swiss chicken breast',34])),
+   it('Jackfruit pulled Burger','mit Avocado, Tomaten, Blattsalat und pikanter Barbecuesauce','pulled jackfruit burger with avocado, tomatoes, green salad and spicy barbecue sauce',P(25,['mit Regio frites · with French fries',4.5,1]),{veg:1}),
+   it('Hausgemachte Engelberger Alpkäseravioli','mit gerösteten Pinienkernen, frischem Salbei und Datteltomaten an Nussbutter','homemade cheese ravioli with roasted pine nuts, fresh sage and tomatoes in nut butter',29,{veg:1})]},
+  {id:'klassiker',de:'Ristis Klassiker',en:'Ristis classics',items:[
+   it('Teigwaren Bolognese','mit Swiss Prim Rindfleisch und Gerschnialp Sbrinz','pasta Bolognese with Swiss Prim beef and Gerschnialp cheese',25),
+   it('Ristis-Rösti','mit Schinken, Spiegelei und Raclettekäse überbacken','rösti with ham, fried egg and raclette cheese',26.5),
+   it('Smashed Burger aus frischem Rindfleisch','im hausgemachten Rosmarin-Ursalz Brötchen mit Cheddar Käse, Tomaten-Chutney, Mayonnaise, Cornichons, Regio frites','smashed burger made from fresh beef in a homemade burger bun with rosemary and rock salt, cheddar cheese, tomato chutney, mayonnaise, cornichons, French fries',32),
+   it('Hausgemachtes Schweins Cordon bleu','mit Hinterschinken und Gerschnialp Raclettekäse gefüllt, Gemüse, Regio frites','homemade pork cordon bleu filled with ham and raclette cheese, vegetables, French fries',34),
+   it('Wiener Schnitzel (Kalbfleisch) paniert mit Kaisersemmel','mit Gemüse, Pommes frites und Preiselbeeren','wiener schnitzel (veal), vegetables, cranberries and French fries',39.5)]}]},
+ {id:'apero',de:'Zum Apéro',en:'Aperitif',secs:[{id:'apero',de:'',en:'',items:[
+   it('Ristis-Platte – Spezialitäten aus der Region','Engelberger Trockenwurst, Rindstrockenfleisch vom Bio-Hof Spisboden, Rohessspeck, Obwaldner Rohschinken, Alpkäse','specialties from the region – Engelberg sausage, air dried ham and beef, cured bacon, Swiss alpine cheese',32),
+   it('Spisboden Trockenwurst und Gerschnialp Sbrinz','mit Zwiebeln, Datteltomaten, Essiggurken und Hausbrot','Spisboden dried sausage and Gerschnialp sbrinz with onions, date tomatoes, gherkins and homemade bread',24)]}]},
+ {id:'suess',de:'Desserts & Kuchen',en:'Desserts & cakes',secs:[
+  {id:'gluscht',de:'Für den kleinen Gluscht',en:'For the small appetite',items:[
+   it('Diverse Dessertgläschen','Fragen Sie unsere MitarbeiterInnen nach dem Angebot','Various little desserts, ask your waitress what we have today',7.5)]},
+  {id:'kuchen',de:'Hausgemachte Kuchen',en:'Homemade cakes',items:[
+   it('Zitronencake','','Lemon cake',5.5),it('Marmorcake','','Marble cake',5.5),it('Rüeblikuchen','','Carrot cake',7),
+   it('Linzer Torte','','Linzer cake',7),it('Bündner Nusstorte','','Nut pie',7.5),it('Schokoladenkuchen','','Chocolate cake with apricot jam',7.5)]},
+  {id:'kloster',de:'Kuchen von der Klosterbäckerei',en:'Cake from the monastery bakery',items:[it('Apfelkuchen','','Apple pie',7.5)]},
+  {id:'saison',de:'Saisonale Desserts',en:'Seasonal desserts',items:[
+   it('Lauwarmes Schokoladenküchlein mit flüssigem Kern','Vanilleglacé und Rahm','chocolate cake with liquid core and vanilla ice cream',14),
+   it('Lauwarmer Apfelstrudel','mit Rahm, Vanilleglacé oder Vanillesauce','apple strudel with vanilla ice cream or vanilla sauce',14)]}]},
+ {id:'wein',de:'Weine',en:'Wine',secs:[
+  {id:'weiss',de:'Weisswein',en:'White wine',note:'* Flaschenqualität · alle Preise in CHF',items:[
+   it('Riesling-Silvaner AOC 2024, Fürst Hornussen','','',P(['10 cl',5.8],['50 cl',28]),{b:1}),
+   it('Elise AOC 2025, Fürst Hornussen','Rebsorte: Johanniter','',P(['10 cl',5.8],['50 cl',28]),{b:1}),
+   it('Sauvignac AOC 2025, Fürst Hornussen','Rebsorten: Sauvignon und Riesling','',P(['50 cl',34]),{b:1}),
+   it('Bianco di Merlot «Terre di Gudo» 2024, Tamborini','','',P(['10 cl',5.4],['50 cl',26])),
+   it('Cinq d’Epesses AOC 2024, Blondel Cully','','',P(['10 cl',5.8],['50 cl',28]),{b:1}),
+   it('Chasselas Kloster Engelberg 2023','','',P(['10 cl',7.5],['50 cl',35],['75 cl',49]),{b:1}),
+   it('Petit Arvine AOC 2024, Varone','','',P(['50 cl',35]),{b:1}),
+   it('Cuvée Blanc 2023, Wullschleger Maienfeld','Rebsorten: Chardonnay, Sauvignon blanc','',P(['50 cl',35]),{b:1})]},
+  {id:'rose',de:'Roséwein',en:'Rosé',items:[
+   it('La Ronde Epesses Rosé AOC 2025, Blondel Cully','','',P(['10 cl',5.8],['50 cl',28]),{b:1})]},
+  {id:'rot',de:'Rotwein',en:'Red wine',items:[
+   it('Hornusser Pinot Fürst 2023, Fürst Hornussen','Schweiz','',P(['10 cl',6],['50 cl',29]),{b:1}),
+   it('Cuvée Privilège AOC 2023, Fürst Hornussen','Schweiz · Rebsorten: Cabernet Cubin und Cabernet Sauvignon','',P(['50 cl',38]),{b:1}),
+   it('Epesses Rouge Cuvée Vaudoise AOC 2024, Blondel','Schweiz','',P(['10 cl',5.8],['50 cl',28]),{b:1}),
+   it('Merlot Marengo IGT 2023, Angelo Delea Losone','Schweiz','',P(['10 cl',7],['50 cl',33],['75 cl',47]),{b:1}),
+   it('Humagne rouge du Valais AOC 2022, Varone','Schweiz','',P(['10 cl',7.5],['50 cl',35]),{b:1}),
+   it('Pinot Noir Classique 2022, Wullschleger, Maienfeld','Schweiz','',P(['50 cl',35]),{b:1}),
+   it('Amarone della Valpolicella DOC 2020, Cami','Italien','',P(['50 cl',39]),{b:1})],
+   note:'Für weitere auserlesene Tropfen, fragen Sie nach unserer grossen Weinkarte.'}]},
+ {id:'getraenke',de:'Getränke',en:'Beverages',secs:[
+  {id:'wasser',de:'Wasser und Süssgetränke',en:'Water and soft drinks',items:[
+   it('Brunni-Quellwasser im Glas','Offenausschank, mit/ohne Kohlensäure','Brunni spring water by the glass',P(['30 cl',3])),
+   it('Brunni-Quellwasser in der Karaffe','Offenausschank, mit/ohne Kohlensäure','Brunni spring water by the carafe',P(['50 cl',4.5],['100 cl',6.5])),
+   it('Mineral und Süssgetränke','Rhäzünser, Arkina, Pepsi, Pepsi Zero, Elmer Citro, Lufrutta Lemon Ice Tea, Lufrutta Peach Ice Tea, Rivella rot/blau, Beckenrieder Orangenmost, Apfelschorle, Apfelsaft','',P(['50 cl',6])),
+   it('Grosse Flasche','Rivella rot, Apfelschorle, Lufrutta Lemon Ice Tea','',P(['150 cl',13.5])),
+   it('Alpinesse Bitter Lemon, Alpinesse Tonic','','',P(['20 cl',5.5])),
+   it('Red Bull','','',P(['25 cl',6])),
+   it('Kindersirup','','',P(['20 cl',1]))]},
+  {id:'saft',de:'Fruchtsäfte',en:'Fruit juices',items:[it('Orangensaft, Multivitaminsaft','','',P(['20 cl',6]))]},
+  {id:'bier',de:'Bier und Most',en:'Beer and cider',items:[
+   it('Feldschlösschen Lager','4.8 %','',P(['50 cl',7])),
+   it('«USZIT»','4.8 % · 5 Rp. pro Flasche für den Schutz des Schweizer Waldes','',P(['33 cl',6.5])),
+   it('Feldschlösschen Zitrone alkoholfrei','0.0 %','',P(['33 cl',5.5])),
+   it('Feldschlösschen alkoholfrei','0.5 %','',P(['33 cl',5.5])),
+   it('Valaisanne Zwickelbier','5.4 %','',P(['33 cl',7])),
+   it('Schneider Weisse Original Weissbier','5.4 %','',P(['50 cl',7.5])),
+   it('Schneider Weisse alkoholfrei','0.5 %','',P(['50 cl',7.5])),
+   it('Sommersby Apple Original','4.5 %','',P(['33 cl',7])),
+   it('Ramseier Most klar oder alkoholfrei','','',P(['50 cl',7]))]},
+  {id:'warm',de:'Warme Getränke ohne Alkohol',en:'Hot drinks',items:[
+   it('Kaffee Crème, koffeinfreier Kaffee, Espresso, Ristretto','','',4.9),it('Schale','','',5.5),it('Cappuccino','','',5.8),
+   it('Doppelter Espresso, Latte Macchiato','','',6.6),it('Kaffee/Schokolade Mélange','mit Schlagrahm','',6.6),
+   it('Ovo/Schokolade warm oder kalt','','',4.9),
+   it('Tee','Schwarz, Pfefferminz, Eisenkraut, Kamillen, Lindenblüten, Früchte, Grüntee','',4.9)]},
+  {id:'warmalk',de:'Warme Getränke mit Alkohol',en:'Hot drinks with alcohol',items:[
+   it('Kaffee/Espresso Coretto','Grappa oder Amaretto','',6.5),
+   it('Kaffee/Tee fertig','Träsch, Zwetschgen, Halb-Halb, Chrüter, Kirsch, Pflümli, Williams','',6.5),
+   it('Kaffee «Ristis» fertig mit Aprikosenbrand','','',7),
+   it('Kaffee Schümli-Pflümli, Hauskaffee mit Schümli','','',8.5),
+   it('Kaffee Amaretto mit Schlagrahm, Kaffee mit Whisky Cream und Schlagrahm','','',8.5)]}]},
+ {id:'bar',de:'Bar & Spirituosen',en:'Bar & spirits',secs:[
+  {id:'aperitif',de:'Apéro',en:'Aperitif',items:[
+   it('Cynar, Campari, Martini bianco, Martini rosso','15–29 %','',P(['4 cl',7])),it('Pastis','40–45 %','',P(['2 cl',7])),
+   it('Aperol Spritz mit Prosecco oder Weisswein','','',11.5),it('Hugo','','',9.5),it('Prosecco','','',P(['10 cl',8.5])),
+   it('Gespritzter Weisswein (süss oder sauer)','','',P(['20 cl',7]))]},
+  {id:'bitter',de:'Bitter',en:'Bitters',items:[it('Appenzeller','29 %','',P(['4 cl',7])),it('Fernet Branca','39 %','',P(['2 cl',6]))]},
+  {id:'likoer',de:'Liköre',en:'Liqueurs',items:[it('Whisky-Cream, Amaretto','17 % · 25 %','',P(['4 cl',6.5]))]},
+  {id:'brand',de:'Fruchtdestillate von Urs Hecht, Gunzwil',en:'Fruit brandies',items:[
+   it('Vieille Pomme, Vieille Prune','40 %','',P(['2 cl',7.5])),it('Vieille Apricot','40 %','',P(['2 cl',8])),
+   it('Vieille Williams, Kirsch Teresa','40 %','',P(['2 cl',7.5])),it('Grappa Ticino Merlot im Barrique','40 %','',P(['2 cl',7.5])),
+   it('Walliser Marc','40 %','',P(['2 cl',7])),it('Eichberg Kirsch, Luzerner Williams','','',P(['2 cl',7])),
+   it('Träsch, Zwetschgen, Pflümli, Chrüter','40–50 %','',P(['2 cl',5.5]))]},
+  {id:'grappa',de:'Grappa',en:'Grappa',items:[
+   it('Grappa di Amarone «La Musa»','40 %','',P(['2 cl',8])),it('Brunello Castello Banfi','45 %','',P(['2 cl',9])),
+   it('Tenuta Tignanello','42 %','',P(['2 cl',10.5])),it('Eligo dell’Ornellaia','42 %','',P(['2 cl',11])),
+   it('Nonino Merlot','41 %','',P(['2 cl',8.5])),it('Nonino Il Moscato','41 %','',P(['2 cl',8.5])),it('Nonino Riserva Barrique','43 %','',P(['2 cl',9.5]))]},
+  {id:'long',de:'Long Drinks',en:'Long drinks',items:[
+   it('Whisky Cola, Vodka Orange','40 %','',P(['4 cl',14])),it('Gin Tonic, Bacardi Cola','35–37.5 %','',P(['4 cl',14]))]},
+  {id:'whisky',de:'Whisky',en:'Whisky',items:[
+   it('Gold Label Scotch Whisky','40 %','',P(['4 cl',9.5])),it('Jack Daniels Single Barrel','45 %','',P(['4 cl',12.5])),
+   it('The Arran 10-jähriger Single Malt Scotch Whisky','46 %','',P(['4 cl',13])),it('Glenfiddich Solera Riserva 15 Jahre','40 %','',P(['4 cl',13.5])),
+   it('Oban 14-jähriger Highland Single Malt Scotch Whisky','43 %','',P(['4 cl',14.5])),it('The Macallan Double Cask 12 Years','40 %','',P(['4 cl',15]))]},
+  {id:'cognac',de:'Cognac',en:'Cognac',items:[it('Hennessy V.S.O.P, Remy Martin V.S.O.P','40 %','',P(['2 cl',8.5])),it('Remy Martin XO','40 %','',[])]},
+  {id:'rum',de:'Rum',en:'Rum',items:[it('Ron Plantation XO 20 Years','40 %','',P(['4 cl',12.5])),it('Ron Zacapa Solera Gran Riserva','40 %','',P(['4 cl',13.5]))]}]}
+]}};
+const INFO_BD=`<h4>Allergien</h4><p>Über Zutaten in unseren Gerichten, die Allergien oder Intoleranzen auslösen können, informieren Sie unsere Mitarbeitenden auf Anfrage gerne.</p>
+<h4>Herkunft</h4><dl><dt>Käsespezialitäten</dt><dd>Alpkäserei Gerschnialp, Untertrübsee, Napf</dd><dt>Brot</dt><dd>Hiestand</dd><dt>Pouletfleisch</dt><dd>Schweiz</dd><dt>Schweinefleisch</dt><dd>Schweiz</dd><dt>Rindsfleisch</dt><dd>Schweiz, Irland, Argentinien</dd><dt>Kalbfleisch</dt><dd>Schweiz</dd><dt>Eglifilets</dt><dd>Schweiz</dd></dl>
+<h4>Jugendschutz</h4><p>Das Gesetz verbietet den Verkauf von Wein, Bier und Apfelwein an unter 16-Jährige sowie von Spirituosen, Aperitifs und Alcopops an unter 18-Jährige.</p>`;
+const INFO_ALL=`<p>Alle Preise in CHF inklusive MwSt. · VAT is included in the price</p><p>Berglodge Restaurant Ristis · Brunni-Bahnen Engelberg AG · Wydenstrasse 55, 6390 Engelberg · 041 639 60 62</p>`;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>(Math.round(Number(v)*100)/100).toFixed(2);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+function ids(menu){for(const g of menu.groups)for(const s of g.secs)for(const i of s.items)if(!i.id)i.id=g.id+'-'+slug(i.n)+'-'+uid().slice(0,3)}
+const M={sb:clone(DEF.sb),bd:clone(DEF.bd)};ids(M.sb);ids(M.bd);
+
+const STATIC=/github\.io$/.test(location.hostname);
+let menuKey='sb',season=autoSeason(),seasonMode='auto',edit=false,screen=false,db=null,dbLive=false,lastUndo=null;
+function autoSeason(){const m=new Date().getMonth()+1;return m===12||m<=3?'winter':m<=5?'fruehling':m<=9?'sommer':'herbst'}
+
+/* ---------- render ---------- */
+const photoFig=(src,pos,inner,cls='')=>`<div class="card"><div class="inner"><div class="ph ${cls}" style="--pos:${pos}"><img src="img/${src}" alt="" loading="lazy" decoding="async"></div>${inner}</div></div>`;
+function priceHTML(i){
+  const main=i.p.filter(p=>!p.l||/^\d/.test(p.l)),extra=i.p.filter(p=>p.l&&!/^\d/.test(p.l));
+  let top='',px='';
+  if(main.length===1)top=`<span class="pr">${main[0].l?`<small>${esc(main[0].l)}</small>`:''}${fmt(main[0].v)}</span>`;
+  else if(main.length>1)px=`<div class="px">${main.map(p=>`<span><small>${esc(p.l)}</small>${fmt(p.v)}</span>`).join('')}</div>`;
+  const vx=extra.map(p=>`<div class="vx"><span>${esc(p.l)}</span><b>${p.x?'+ ':''}${fmt(p.v)}</b></div>`).join('');
+  return {top,px,vx};
+}
+function itemHTML(i,g,s,board){
+  const {top,px,vx}=priceHTML(i);
+  const tags=(i.veg?`<span class="tag veg"><svg aria-hidden="true"><use href="#leaf"/></svg>vegetarisch</span>`:'')+(i.out?`<span class="tag out">heute ausverkauft · sold out</span>`:'');
+  const cls=(i.out?' is-out':'')+(i.hid?' is-hid':'');
+  if(board)return `<div class="bi${cls}"><div class="row"><span class="nm">${esc(i.n)}</span>${top}</div>${i.e?`<p class="e">${esc(i.e)}</p>`:''}${px}${vx}${i.out?`<div class="tags"><span class="tag out">ausverkauft</span></div>`:''}</div>`;
+  const tools=`<div class="etools"><button class="mini" data-act="out" aria-pressed="${!!i.out}">Ausverkauft</button><button class="mini" data-act="hid" aria-pressed="${!!i.hid}">Ausblenden</button><button class="mini" data-act="open">Bearbeiten</button></div>`;
+  return `<li class="it${cls}" data-g="${esc(g.id)}" data-s="${esc(s.id)}" data-i="${esc(i.id)}"><div class="row"><span class="nm">${esc(i.n)}${i.b?'<sup>*</sup>':''}</span>${top}</div>${i.d?`<p class="d">${esc(i.d)}</p>`:''}${i.e?`<p class="e" lang="en">${esc(i.e)}</p>`:''}${px}${vx}${tags?`<div class="tags">${tags}</div>`:''}${tools}</li>`;
+}
+function render(){
+  document.body.dataset.season=season;
+  const S=SEASONS[season];
+  $('#sname').textContent=S.de;
+  $('#hero').innerHTML=photoFig(S.hero[0],S.hero[1],`<div class="cap"><h1>Bergrestaurant Ristis-Brunni</h1><p>1600 m, ob Engelberg</p></div>`).replace('</div><div class="cap">','<span class="stamp">'+S.de+'</span></div><div class="cap">');
+  $('#b-sb').setAttribute('aria-pressed',menuKey==='sb');$('#b-bd').setAttribute('aria-pressed',menuKey==='bd');
+  const menu=M[menuKey];
+  $('#chips').innerHTML=menu.groups.map(g=>`<a href="#g-${esc(g.id)}" data-g="${esc(g.id)}">${esc(g.de)}</a>`).join('');
+  $('#menu').innerHTML=menu.groups.map((g,gi)=>{
+    const ph=S.photos[gi%S.photos.length];
+    const secs=g.secs.map(s=>{
+      const items=s.items.filter(i=>edit||!i.hid);
+      if(!items.length&&!edit)return '';
+      return `<div class="sec" data-g="${esc(g.id)}" data-s="${esc(s.id)}">${s.de?`<h3 data-act="sec">${esc(s.de)}${s.en?`<i lang="en">${esc(s.en)}</i>`:''}</h3>`:''}${s.note&&s.de?`<p class="note">${esc(s.note)}</p>`:''}<ul class="items">${items.map(i=>itemHTML(i,g,s)).join('')}</ul>${s.note&&!s.de?`<p class="note">${esc(s.note)}</p>`:''}<button class="add" data-act="add">+ Eintrag hinzufügen</button></div>`;
+    }).join('');
+    return `<section class="group" id="g-${esc(g.id)}" aria-labelledby="h-${esc(g.id)}"><figure class="pc">${photoFig(ph[0],ph[1],`<figcaption class="cap"><h2 id="h-${esc(g.id)}">${esc(g.de)}</h2><span class="en" lang="en">${esc(g.en)}</span></figcaption>`)}</figure><div class="secs">${secs}</div></section>`;
+  }).join('');
+  $('#foot').innerHTML=`<p>${esc(menu.note||'')}</p>${menuKey==='bd'?INFO_BD:''}${INFO_ALL}<div class="links"><button id="to-screen">Bildschirmansicht</button>${STATIC?'':'<button id="to-edit">Karte bearbeiten</button>'}</div>`;
+  if(edit)renderSw();
+  if(screen)renderBoard();
+  spy();
+}
+/* ---------- buffet screen ---------- */
+let rot=null;
+function renderBoard(){
+  const S=SEASONS[season],sb=M.sb;
+  const imgs=[S.hero,...S.photos].filter((p,i,a)=>a.findIndex(q=>q[0]===p[0])===i);
+  $('#board').innerHTML=`<div class="bleft"><a class="logo" href="#" aria-label="Berglodge Restaurant Ristis">${LOGO}</a><figure class="pc"><div class="card"><div class="inner"><div class="ph">${imgs.map((p,i)=>`<img src="img/${p[0]}" style="object-position:${p[1]}" alt=""${i?'':' class="on"'}>`).join('')}</div><div class="cap"><h1>Bergrestaurant Ristis-Brunni</h1><p>1600 m, ob Engelberg</p></div></div></div></figure><div class="sn">${S.de}</div></div>
+  <div class="bright"><h2>Selbstbedienung<i lang="en">Self-service</i></h2><div class="bcols" id="bcols">${sb.groups.map(g=>{const items=g.secs.flatMap(s=>s.items.filter(i=>!i.hid));if(!items.length)return '';const notes=g.secs.map(s=>s.note).filter(Boolean);return `<div class="bg"><h3>${esc(g.de)}</h3>${notes.map(n=>`<p class="bn">${esc(n)}</p>`).join('')}${items.map(i=>itemHTML(i,g,{},true)).join('')}</div>`}).join('')}</div><div class="bfoot"><span>${esc(sb.note)}</span><span>Preise in CHF inkl. MwSt.</span></div></div>`;
+  fitBoard();
+  clearInterval(rot);let k=0;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)rot=setInterval(()=>{const im=document.querySelectorAll('.bleft .ph img');if(im.length<2)return;im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},12000);
+}
+function fitBoard(){
+  const c=$('#bcols');if(!c)return;
+  let lo=10,hi=48;
+  for(let n=0;n<14;n++){const m=(lo+hi)/2;c.style.setProperty('--bf',m+'px');(c.scrollWidth>c.clientWidth+2||c.scrollHeight>c.clientHeight+2)?hi=m:lo=m}
+  c.style.setProperty('--bf',lo+'px');
+}
+addEventListener('resize',()=>{if(screen)fitBoard()});
+
+/* ---------- section spy ---------- */
+let io=null;
+function spy(){
+  io?.disconnect();
+  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('#chips a').forEach(a=>{const on=a.dataset.g===id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.group').forEach(s=>io.observe(s));
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1);
+  screen=h==='bildschirm';edit=h==='bearbeiten'&&!STATIC;
+  if(h==='bedient')menuKey='bd';
+  if(h==='selbstbedienung')menuKey='sb';
+  document.body.classList.toggle('screen',screen);
+  document.body.classList.toggle('edit',edit);
+  if(!screen)clearInterval(rot);
+  render();
+  if(edit)requestAnimationFrame(()=>document.body.style.setProperty('--ebh',$('#ebar').offsetHeight+'px'));
+}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+$('#b-sb').onclick=()=>{menuKey='sb';if(!edit)history.replaceState(null,'','#selbstbedienung');render();scrollTo({top:$('.nav').offsetTop+2>scrollY?scrollY:$('#menu').offsetTop-120})};
+$('#b-bd').onclick=()=>{menuKey='bd';if(!edit)history.replaceState(null,'','#bedient');render();scrollTo({top:$('.nav').offsetTop+2>scrollY?scrollY:$('#menu').offsetTop-120})};
+$('#chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('g-'+a.dataset.g)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('#foot').addEventListener('click',e=>{if(e.target.id==='to-screen')location.hash='bildschirm';if(e.target.id==='to-edit')location.hash='bearbeiten'});
+$('#done').onclick=()=>{location.hash=menuKey==='bd'?'bedient':'selbstbedienung'};
+document.addEventListener('keydown',e=>{if(screen&&e.key==='Escape')location.hash=''});
+$('#menu').addEventListener('click',e=>{
+  if(!edit)return;
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const sec=b.closest('.sec'),li=b.closest('.it');
+  const g=M[menuKey].groups.find(x=>x.id===sec.dataset.g),s=g.secs.find(x=>x.id===sec.dataset.s);
+  const act=b.dataset.act;
+  if(act==='add')return openItem(g,s,null);
+  if(act==='sec')return openSec(g,s);
+  const i=s.items.find(x=>x.id===li.dataset.i);
+  if(act==='open')return openItem(g,s,i);
+  if(act==='out'||act==='hid'){const before=clone(g);i[act]=i[act]?0:1;save(g,before,act==='out'?(i.out?`«${i.n}» ist ausverkauft`:`«${i.n}» wieder verfügbar`):(i.hid?`«${i.n}» ausgeblendet`:`«${i.n}» wieder sichtbar`))}
+});
+
+/* ---------- season switch ---------- */
+function renderSw(){
+  $('#sw').innerHTML=SKEYS.map(k=>`<button data-k="${k}" aria-pressed="${seasonMode===k}"><span style="background:${SEASONS[k].sw}"></span>${SEASONS[k].de}</button>`).join('')+`<button data-k="auto" aria-pressed="${seasonMode==='auto'}"><span style="background:conic-gradient(${SKEYS.map(k=>SEASONS[k].sw).join(',')})"></span>Auto</button>`;
+}
+$('#sw').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  seasonMode=b.dataset.k;season=seasonMode==='auto'?autoSeason():seasonMode;render();
+  if(!db)return toast('Nur in dieser Ansicht geändert: keine Verbindung zum Speicher.');
+  try{await db.doc('config/main').set({season:seasonMode});toast(`Saison: ${seasonMode==='auto'?'automatisch nach Datum':SEASONS[seasonMode].de}`)}catch(err){toast(denied(err))}
+});
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg'),form=$('#form');
+function priceRow(p={l:'',v:'',x:0}){return `<div class="p"><input name="pl" value="${esc(p.l)}" placeholder="Bezeichnung (leer, 50 cl, mit …)" aria-label="Preis-Bezeichnung"><input name="pv" value="${p.v===''?'':fmt(p.v)}" inputmode="decimal" placeholder="CHF" aria-label="Preis in CHF"><label><input type="checkbox" name="px"${p.x?' checked':''}>Zuschlag</label><button type="button" class="x" data-x aria-label="Preis entfernen">✕</button></div>`}
+function openItem(g,s,i){
+  const n=!i;i=i||{n:'',d:'',e:'',p:[{l:'',v:''}]};
+  form.innerHTML=`<h2>${n?'Neuer Eintrag':'Eintrag bearbeiten'}</h2><p class="note">${esc(g.de)}${s.de?' · '+esc(s.de):''}</p>
+  <label>Name<input name="n" value="${esc(i.n)}" required></label>
+  <label>Beschreibung (Deutsch)<textarea name="d">${esc(i.d)}</textarea></label>
+  <label>Englisch<textarea name="e" lang="en">${esc(i.e)}</textarea></label>
+  <div><strong style="font-size:14px">Preise in CHF</strong><div class="prs" id="prs">${(i.p.length?i.p:[{l:'',v:''}]).map(priceRow).join('')}</div><button type="button" class="mini" id="addp" style="margin-top:6px">+ Preis</button></div>
+  <div class="checks"><label><input type="checkbox" name="veg"${i.veg?' checked':''}>Vegetarisch</label><label><input type="checkbox" name="b"${i.b?' checked':''}>Flaschenqualität *</label><label><input type="checkbox" name="out"${i.out?' checked':''}>Heute ausverkauft</label><label><input type="checkbox" name="hid"${i.hid?' checked':''}>Ausblenden</label></div>
+  ${n?'':`<div class="checks"><button type="button" class="mini" id="up">Nach oben</button><button type="button" class="mini" id="dn">Nach unten</button></div>`}
+  <div class="dfoot">${n?'<span style="margin-right:auto"></span>':'<button type="button" class="btn del" id="del">Löschen</button>'}<button type="button" class="btn" id="cancel">Abbrechen</button><button class="btn pri" id="ok">Speichern</button></div>`;
+  const prs=form.querySelector('#prs');
+  form.querySelector('#addp').onclick=()=>prs.insertAdjacentHTML('beforeend',priceRow());
+  prs.onclick=e=>{if(e.target.closest('[data-x]'))e.target.closest('.p').remove()};
+  form.querySelector('#cancel').onclick=()=>dlg.close();
+  const move=d=>{const before=clone(g),k=s.items.indexOf(i),j=k+d;if(j<0||j>=s.items.length)return;[s.items[k],s.items[j]]=[s.items[j],s.items[k]];dlg.close();save(g,before,'Reihenfolge geändert')};
+  if(!n){form.querySelector('#up').onclick=()=>move(-1);form.querySelector('#dn').onclick=()=>move(1);
+    const del=form.querySelector('#del');del.onclick=()=>{if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='Wirklich löschen?';return}const before=clone(g);s.items=s.items.filter(x=>x!==i);dlg.close();save(g,before,`«${i.n}» gelöscht`)}}
+  form.onsubmit=e=>{
+    e.preventDefault();const f=new FormData(form);
+    const pl=f.getAll('pl'),pv=f.getAll('pv'),rows=[...prs.querySelectorAll('.p')];
+    const p=[];for(let k=0;k<pl.length;k++){const v=parseFloat(String(pv[k]).replace(',','.').replace(/[^\d.]/g,''));if(!isNaN(v))p.push({l:String(pl[k]).trim(),v,x:rows[k].querySelector('[name=px]').checked?1:0})}
+    const bad=pv.some(v=>String(v).trim()&&isNaN(parseFloat(String(v).replace(',','.'))));
+    if(bad){toast('Preis bitte als Zahl eingeben, z. B. 24.50');return}
+    const before=clone(g);
+    const data={n:String(f.get('n')).trim(),d:String(f.get('d')).trim(),e:String(f.get('e')).trim(),p,veg:f.get('veg')?1:0,b:f.get('b')?1:0,out:f.get('out')?1:0,hid:f.get('hid')?1:0};
+    if(n)s.items.push({id:g.id+'-'+slug(data.n)+'-'+uid().slice(0,3),...data});else Object.assign(i,data);
+    dlg.close();save(g,before,n?`«${data.n}» hinzugefügt`:`«${data.n}» gespeichert`);
+  };
+  dlg.showModal();form.querySelector('[name=n]').focus();
+}
+function openSec(g,s){
+  form.innerHTML=`<h2>Rubrik bearbeiten</h2><p class="note">${esc(g.de)}</p><div class="two"><label>Titel<input name="de" value="${esc(s.de)}"></label><label>Englisch<input name="en" value="${esc(s.en)}"></label></div><label>Hinweis<input name="note" value="${esc(s.note||'')}"></label><div class="dfoot"><span style="margin-right:auto"></span><button type="button" class="btn" id="cancel">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
+  form.querySelector('#cancel').onclick=()=>dlg.close();
+  form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),before=clone(g);s.de=String(f.get('de')).trim();s.en=String(f.get('en')).trim();s.note=String(f.get('note')).trim();dlg.close();save(g,before,'Rubrik gespeichert')};
+  dlg.showModal();
+}
+
+/* ---------- toast & save ---------- */
+let tt=null;
+function toast(msg,undo){$('#tmsg').textContent=msg;const u=$('#tundo');u.hidden=!undo;u.onclick=()=>{undo();hideToast()};$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(hideToast,undo?7000:3500)}
+function hideToast(){$('#toast').classList.remove('show')}
+const denied=err=>/perm|denied|forbid|auth|403/i.test(String(err?.message||err))?'Keine Berechtigung zum Speichern. Bitte mit einem Konto mit Bearbeitungsrechten öffnen.':'Speichern fehlgeschlagen. Bitte nochmals versuchen.';
+function setGroup(menu,g){const a=M[menu].groups,k=a.findIndex(x=>x.id===g.id);if(k>=0)a[k]=g}
+async function save(g,before,msg){
+  render();
+  const menu=menuKey;
+  if(!db){toast('Nicht gespeichert: keine Verbindung zum Speicher.');return}
+  $('#status').textContent='· speichert …';
+  try{
+    await db.doc('groups/'+menu+'-'+g.id).set({menu,order:M[menu].groups.indexOf(g),data:clone(g)});
+    $('#status').textContent='· gespeichert';
+    toast(msg,async()=>{setGroup(menu,before);render();try{await db.doc('groups/'+menu+'-'+before.id).set({menu,order:M[menu].groups.findIndex(x=>x.id===before.id),data:clone(before)});toast('Rückgängig gemacht')}catch(err){toast(denied(err))}});
+  }catch(err){setGroup(menu,before);render();$('#status').textContent='';toast(denied(err))}
+}
+
+/* ---------- live data ---------- */
+(async()=>{
+  if(STATIC)return;
+  try{db=await window.claude?.use?.('db')}catch{db=null}
+  if(!db){$('#status').textContent='· offline';return}
+  db.collection('groups').onSnapshot(snap=>{
+    if(!snap.docs.length)return;
+    const by={sb:[],bd:[]};
+    for(const d of snap.docs){const v=d.data();if(v&&by[v.menu]&&v.data)by[v.menu].push([v.order??99,clone(v.data)])}
+    for(const k of ['sb','bd'])if(by[k].length){
+      const fromDb=new Map(by[k].map(([o,g])=>[g.id,[o,g]]));
+      const merged=M[k].groups.map((g,i)=>fromDb.get(g.id)||[i,g]);
+      for(const [id,v] of fromDb)if(!merged.some(m=>m[1].id===id))merged.push(v);
+      M[k].groups=merged.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    }
+    if(!dlg.open)render();
+  },err=>{$('#status').textContent='· nur lesen'});
+  db.doc('config/main').onSnapshot(s=>{if(!s.exists)return;const v=s.data().season;if(v&&(v==='auto'||SEASONS[v])){seasonMode=v;season=v==='auto'?autoSeason():v;if(!dlg.open)render()}},()=>{});
+})();
+
+$('#logo1').innerHTML=LOGO;
+route();
+}
+</script>
+</body>
+</html>
